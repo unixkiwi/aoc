@@ -1,7 +1,7 @@
 import days.*
 import java.time.LocalDate
 
-private val days = listOf(Day01(), Day02()).associateBy { it.number }
+private val days = listOf(Day01(), Day02(), Day03()).associateBy { it.number }
 
 fun main(args: Array<String>) {
     val dayNumber = args.getOrNull(0)?.let {

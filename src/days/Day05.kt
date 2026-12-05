@@ -34,10 +34,10 @@ class Day05 : Day(5) {
         override fun execute(input: Int, arg: String): Int = input/10
     }
 
-    override fun part1(): Int {
-        val regex = Regex("""\[([^]]+)]""")
-        val actions = regex.findAll(input.first()).map { getClassAndArg(it.groupValues[1]) }.toList()
+    val regex = Regex("""\[([^]]+)]""")
+    val actions = regex.findAll(input.first()).map { getClassAndArg(it.groupValues[1]) }.toList()
 
+    override fun part1(): Int {
         val nums = mutableSetOf(0)
 
         for ((action1, arg1) in actions) {
@@ -57,6 +57,28 @@ class Day05 : Day(5) {
 
                     nums.add(v3)
                 }
+            }
+        }
+
+        return nums.sum()
+    }
+
+    override fun part2(): Int {
+        val pending = arrayListOf<Int>()
+        val nums = mutableSetOf(0)
+        pending.addLast(0)
+
+        while (pending.isNotEmpty()) {
+            val current = pending.removeFirst()
+
+            for ((action, arg) in actions) {
+                if (current == 0 && action !is Swap && action !is Append) continue
+                if (current == 0 && action is Swap && arg.first() != '0') continue
+
+                val value = action.execute(current, arg)
+                if (value.toString().length > 4) continue
+
+                if (nums.add(value)) pending.addLast(value)
             }
         }
 

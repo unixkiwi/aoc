@@ -1,1 +1,5 @@
 product: jvm/app
+
+settings:
+  kotlin:
+    freeCompilerArgs: [ -XXLanguage:+NameBasedDestructuring ]

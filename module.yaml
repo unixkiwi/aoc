@@ -3,3 +3,6 @@ product: jvm/app
 settings:
   kotlin:
     freeCompilerArgs: [ -XXLanguage:+NameBasedDestructuring ]
+
+dependencies: 
+  - tools.aqua:z3-turnkey:5.3.3
